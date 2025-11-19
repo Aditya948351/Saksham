@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">सक्षम</string>
+
+    <!-- General -->
+    <string name="saksham">सक्षम</string>
+    <string name="skip">स्किप</string>
+    <string name="back">वापस</string>
+    <string name="next">अगला</string>
+    <string name="get_started">शुरू करें</string>
+
+    <!-- Splash -->
+    <string name="splash_title">सक्षम</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_card_1_title">सुरक्षित आधार पंजीकरण</string>
+    <string name="onboarding_card_1_subtitle">आधार eKYC से शीघ्र पंजीकरण, दस्तावेज़ अपलोड और तेज़ स्वीकृति।</string>
+    <string name="onboarding_card_2_title">व्यक्तिगत पाठ्यक्रम और कमाई</string>
+    <string name="onboarding_card_2_subtitle">AI‑सुझाए पाठ्यक्रम, पूरा करें और CP/स्टाइपेंड कमाएँ।</string>
+    <string name="onboarding_card_3_title">पारदर्शी लाभ और स्थानीय इनाम</string>
+    <string name="onboarding_card_3_subtitle">आवेदन, भुगतान देखें और स्थानीय दुकानों पर पुरस्कार प्राप्त करें।</string>
+
+    <!-- Main App -->
+    <string name="search_aadhaar_services">"योजनाओं" के लिए खोजें</string>
+    <string name="quick_services">त्वरित सेवाएं</string>
+    <string name="essential_helpline_numbers">आवश्यक हेल्पलाइन नंबर</string>
+    <string name="home_screen_main_title">होम स्क्रीन</string>
+
+    <!-- Quick Services -->
+    <string name="health">स्वास्थ्य</string>
+    <string name="emergency">आपातकालीन</string>
+    <string name="travel">यात्रा</string>
+    <string name="utility">उपयोगिता</string>
+
+    <!-- Helplines -->
+    <string name="farmers">किसान</string>
+    <string name="senior_citizen">वरिष्ठ नागरिक</string>
+    <string name="student">छात्र</string>
+    <string name="women_and_child">महिला और बाल</string>
+    <string name="police">पुलिस</string>
+    <string name="indian_railways">भारतीय रेल</string>
+
+    <!-- Bottom Navigation -->
+    <string name="bottom_nav_dashboard">डैशबोर्ड</string>
+    <string name="bottom_nav_schemes">योजनाएँ</string>
+    <string name="bottom_nav_social">फ़ीड</string>
+    <string name="bottom_nav_learn">सीखें</string>
+
+    <!-- Screen Titles -->
+    <string name="schemes_screen_title">योजनाएं स्क्रीन</string>
+    <string name="social_screen_title">सामाजिक स्क्रीन</string>
+    <string name="learn_screen_title">स्क्रीन सीखें</string>
+</resources>

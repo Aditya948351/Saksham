@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Saksham</string>
+
+    <!-- General -->
+    <string name="saksham">Saksham</string>
+    <string name="skip">Skip</string>
+    <string name="back">Back</string>
+    <string name="next">Next</string>
+    <string name="get_started">Get Started</string>
+
+    <!-- Splash -->
+    <string name="splash_title">Saksham</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_card_1_title">Secure Aadhaar Registration</string>
+    <string name="onboarding_card_1_subtitle">Register quickly with Aadhaar/eKYC. Upload documents and get fast AI+field verification.</string>
+    <string name="onboarding_card_2_title">Personalized Courses &amp; Earn Rewards</string>
+    <string name="onboarding_card_2_subtitle">AI recommends courses for you. Complete modules, pass assessments and earn CPs/stipends.</string>
+    <string name="onboarding_card_3_title">Transparent Benefits &amp; Local Rewards</string>
+    <string name="onboarding_card_3_subtitle">Track application status, payments and redeem local merchant rewards securely.</string>
+
+    <!-- Main App -->
+    <string name="search_aadhaar_services">Search for "Schemes"</string>
+    <string name="quick_services">Quick Services</string>
+    <string name="essential_helpline_numbers">Essential Helpline Numbers</string>
+    <string name="home_screen_main_title">Home Screen</string>
+
+    <!-- Quick Services -->
+    <string name="health">Health</string>
+    <string name="emergency">Emergency</string>
+    <string name="travel">Travel</string>
+    <string name="utility">Utility</string>
+
+    <!-- Helplines -->
+    <string name="farmers">Farmers</string>
+    <string name="senior_citizen">Senior Citizen</string>
+    <string name="student">Student</string>
+    <string name="women_and_child">Women &amp; Child</string>
+    <string name="police">Police</string>
+    <string name="indian_railways">Indian Railways</string>
+
+    <!-- Bottom Navigation -->
+    <string name="bottom_nav_dashboard">Dashboard</string>
+    <string name="bottom_nav_schemes">Schemes</string>
+    <string name="bottom_nav_social">Social</string>
+    <string name="bottom_nav_learn">Learn</string>
+
+    <!-- Screen Titles -->
+    <string name="schemes_screen_title">Schemes Screen</string>
+    <string name="social_screen_title">Social Screen</string>
+    <string name="learn_screen_title">Learn Screen</string>
+</resources>
