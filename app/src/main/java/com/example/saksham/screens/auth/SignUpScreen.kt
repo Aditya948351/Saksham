@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.Button
 import androidx.compose.material.OutlinedTextField
 import androidx.compose.material.Text
@@ -18,22 +19,27 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.example.saksham.location.LocationViewModel
 
 @Composable
-fun SignUpScreen(navController: NavController, onLoginSuccess: () -> Unit) {
-    val authViewModel: AuthViewModel = viewModel()
-    val locationViewModel: LocationViewModel = viewModel()
-
+fun SignUpScreen(
+    navController: NavController,
+    authViewModel: AuthViewModel, 
+    locationViewModel: LocationViewModel, 
+    onLoginSuccess: () -> Unit
+) {
     var name by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
+    var phoneNumber by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     val authError by authViewModel.authError.collectAsState()
     val isLoginSuccessful by authViewModel.isLoginSuccessful.collectAsState()
+
+    val currentLocation by locationViewModel.location.collectAsState()
 
     Column(
         modifier = Modifier
@@ -55,17 +61,34 @@ fun SignUpScreen(navController: NavController, onLoginSuccess: () -> Unit) {
         )
         Spacer(modifier = Modifier.height(8.dp))
         OutlinedTextField(
+            value = phoneNumber,
+            onValueChange = { phoneNumber = it },
+            label = { Text("Phone Number") },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone)
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        OutlinedTextField(
             value = password,
             onValueChange = { password = it },
             label = { Text("Password") },
             visualTransformation = PasswordVisualTransformation()
         )
         Spacer(modifier = Modifier.height(16.dp))
-        Button(onClick = {
-            val currentLocation = locationViewModel.location.value
-            authViewModel.signUp(name, email, password, currentLocation)
-        }) {
-            Text("Sign Up")
+        Button(
+            onClick = {
+                // Reverted to the correct Firebase function signature
+                authViewModel.signUp(
+                    name = name,
+                    email = email,
+                    phoneNumber = phoneNumber,
+                    password = password,
+                    location = currentLocation
+                )
+            },
+            enabled = currentLocation != null
+        ) {
+            val buttonText = if (currentLocation != null) "Sign Up" else "Waiting for location..."
+            Text(buttonText)
         }
 
         authError?.let {

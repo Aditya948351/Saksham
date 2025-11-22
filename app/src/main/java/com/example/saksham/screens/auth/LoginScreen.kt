@@ -20,12 +20,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 
 @Composable
-fun LoginScreen(navController: NavController, onLoginSuccess: () -> Unit) {
-    val authViewModel: AuthViewModel = viewModel()
+fun LoginScreen(
+    navController: NavController,
+    authViewModel: AuthViewModel, // Parameter is now correctly accepted
+    onLoginSuccess: () -> Unit
+) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     val authError by authViewModel.authError.collectAsState()
@@ -59,7 +61,7 @@ fun LoginScreen(navController: NavController, onLoginSuccess: () -> Unit) {
             Text(color = androidx.compose.ui.graphics.Color.Red, text = it)
         }
 
-        Text(text = "Don't have an account?", modifier = Modifier.padding(top = 8.dp))
+        Text(text = "Don\'t have an account?", modifier = Modifier.padding(top = 8.dp))
         Button(onClick = { navController.navigate("SignUp") }) {
             Text("Sign Up")
         }

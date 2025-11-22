@@ -35,13 +35,13 @@ class AuthViewModel : ViewModel() {
         }
     }
 
-    fun signUp(name: String, email: String, password: String, location: GeoPoint?) {
+    fun signUp(name: String, email: String, phoneNumber: String, password: String, location: GeoPoint?) {
         viewModelScope.launch {
             try {
                 val authResult = auth.createUserWithEmailAndPassword(email, password).await()
                 val firebaseUser = authResult.user
                 if (firebaseUser != null) {
-                    createUserInFirestore(firebaseUser.uid, name, email, location)
+                    createUserInFirestore(firebaseUser.uid, name, email, phoneNumber, location)
                     _isLoginSuccessful.value = true
                 }
             } catch (e: Exception) {
@@ -50,9 +50,18 @@ class AuthViewModel : ViewModel() {
         }
     }
 
-    private fun createUserInFirestore(uid: String, name: String, email: String, location: GeoPoint?) {
-        val user = User(uid = uid, name = name, email = email, location = location)
-        firestore.collection("users").document(uid).set(user)
+    private fun createUserInFirestore(uid: String, name: String, email: String, phoneNumber: String, location: GeoPoint?) {
+        val locationData = if (location != null) {
+            mapOf(
+                "coordinates" to location,
+                "address" to "Updating..."
+            )
+        } else {
+            null
+        }
+
+        val user = User(uid = uid, name = name, email = email, phoneNumber = phoneNumber, location = locationData)
+        firestore.collection("citizens").document(uid).set(user)
     }
     
     fun signOut() {

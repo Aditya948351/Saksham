@@ -50,11 +50,10 @@ fun SplashScreen(navController: NavController) {
 
     LaunchedEffect(key1 = true) {
         startAnimation = true
-        delay(3000) // Keep the delay for the animation to finish
-        
-        // Check if user is already logged in
-        val currentUser = Firebase.auth.currentUser
-        val destination = if (currentUser != null) "Main" else "Onboarding"
+        delay(3000)
+
+        // Reverted to Firebase for checking the login state
+        val destination = if (Firebase.auth.currentUser != null) "Main" else "Onboarding"
         
         navController.navigate(destination) {
             popUpTo("Splash") { inclusive = true }
@@ -119,7 +118,7 @@ fun LoaderAnimation(modifier: Modifier, anim: Int, contentScale: ContentScale) {
     val composition by rememberLottieComposition(spec = LottieCompositionSpec.RawRes(anim))
     LottieAnimation(
         composition = composition,
-        iterations = 1, // Fixed: Play animation only once
+        iterations = 1,
         modifier = modifier,
         contentScale = contentScale
     )

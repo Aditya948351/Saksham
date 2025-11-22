@@ -22,42 +22,45 @@ class LocationViewModel : ViewModel() {
     private val _location = MutableStateFlow<GeoPoint?>(null)
     val location: StateFlow<GeoPoint?> = _location
 
-    private lateinit var fusedLocationClient: FusedLocationProviderClient
-    private lateinit var locationCallback: LocationCallback
+    private var isStarted = false
 
     @SuppressLint("MissingPermission")
     fun startLocationUpdates(context: Context) {
-        fusedLocationClient = LocationServices.getFusedLocationProviderClient(context)
+        if (isStarted) return
+        isStarted = true
 
-        val locationRequest = LocationRequest.Builder(
-            Priority.PRIORITY_HIGH_ACCURACY, 10000
-        ).build()
-
-        locationCallback = object : LocationCallback() {
-            override fun onLocationResult(locationResult: LocationResult) {
-                locationResult.lastLocation?.let {
-                    _location.value = GeoPoint(it.latitude, it.longitude)
-                }
-            }
-        }
+        val fusedLocationClient: FusedLocationProviderClient = LocationServices.getFusedLocationProviderClient(context)
 
         viewModelScope.launch {
+            // 1. Proactively ASK for the current location first.
             try {
-                fusedLocationClient.requestLocationUpdates(
-                    locationRequest,
-                    locationCallback,
-                    Looper.getMainLooper()
-                ).await()
+                val currentLocation = fusedLocationClient.getCurrentLocation(Priority.PRIORITY_HIGH_ACCURACY, null).await()
+                if (currentLocation != null) {
+                    _location.value = GeoPoint(currentLocation.latitude, currentLocation.longitude)
+                }
             } catch (e: Exception) {
-                // Handle exception
+                // Ignore if this fails, the listener below will be the fallback.
             }
+
+            // 2. THEN, start listening for continuous updates.
+            val locationRequest = LocationRequest.Builder(
+                Priority.PRIORITY_HIGH_ACCURACY, 10000 // 10 seconds
+            ).build()
+
+            val locationCallback = object : LocationCallback() {
+                override fun onLocationResult(locationResult: LocationResult) {
+                    locationResult.lastLocation?.let {
+                        _location.value = GeoPoint(it.latitude, it.longitude)
+                    }
+                }
+            }
+
+            fusedLocationClient.requestLocationUpdates(
+                locationRequest,
+                locationCallback,
+                Looper.getMainLooper()
+            )
         }
     }
 
-    override fun onCleared() {
-        super.onCleared()
-        if (::fusedLocationClient.isInitialized) {
-            fusedLocationClient.removeLocationUpdates(locationCallback)
-        }
-    }
 }

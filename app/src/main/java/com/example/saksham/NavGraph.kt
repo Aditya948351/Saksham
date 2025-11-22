@@ -1,18 +1,24 @@
 package com.example.saksham
 
 import androidx.compose.runtime.Composable
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.saksham.location.LocationViewModel
 import com.example.saksham.screens.MainScreen
 import com.example.saksham.screens.NoLoginMainScreen
+import com.example.saksham.screens.auth.AuthViewModel
 import com.example.saksham.screens.auth.LoginScreen
 import com.example.saksham.screens.auth.SignUpScreen
 import com.example.saksham.screens.profile.ProfileScreen
 
 @Composable
-fun AuthedNavGraph(languageViewModel: LanguageViewModel, onLogout: () -> Unit) {
+fun AuthedNavGraph(
+    languageViewModel: LanguageViewModel,
+    authViewModel: AuthViewModel,
+    locationViewModel: LocationViewModel, // Already here, great.
+    onLogout: () -> Unit
+) {
     val navController = rememberNavController()
     NavHost(navController = navController, startDestination = "Main") {
         composable("Main") {
@@ -23,13 +29,19 @@ fun AuthedNavGraph(languageViewModel: LanguageViewModel, onLogout: () -> Unit) {
             )
         }
         composable("Profile") {
-            ProfileScreen()
+            // Pass the single, correct locationViewModel instance to the ProfileScreen
+            ProfileScreen(locationViewModel = locationViewModel)
         }
     }
 }
 
 @Composable
-fun UnauthedNavGraph(languageViewModel: LanguageViewModel, onLoginSuccess: () -> Unit) {
+fun UnauthedNavGraph(
+    languageViewModel: LanguageViewModel,
+    authViewModel: AuthViewModel,
+    locationViewModel: LocationViewModel,
+    onLoginSuccess: () -> Unit
+) {
     val navController = rememberNavController()
 
     NavHost(navController = navController, startDestination = "Main") {
@@ -37,10 +49,19 @@ fun UnauthedNavGraph(languageViewModel: LanguageViewModel, onLoginSuccess: () ->
             NoLoginMainScreen(navController = navController, languageViewModel = languageViewModel)
         }
         composable("Login") {
-            LoginScreen(navController = navController, onLoginSuccess = onLoginSuccess)
+            LoginScreen(
+                navController = navController,
+                authViewModel = authViewModel,
+                onLoginSuccess = onLoginSuccess
+            )
         }
         composable("SignUp") {
-            SignUpScreen(navController = navController, onLoginSuccess = onLoginSuccess)
+            SignUpScreen(
+                navController = navController,
+                authViewModel = authViewModel,
+                locationViewModel = locationViewModel,
+                onLoginSuccess = onLoginSuccess
+            )
         }
     }
 }
