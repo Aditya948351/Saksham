@@ -58,7 +58,11 @@ import kotlinx.coroutines.launch
 import kotlinx.serialization.EncodeDefault
 
 @Composable
-fun MainScreen(mainNavController: NavController, languageViewModel: LanguageViewModel) {
+fun MainScreen(
+    mainNavController: NavController, 
+    languageViewModel: LanguageViewModel, 
+    onLogout: () -> Unit
+) {
     val navController = rememberNavController()
     val locale by languageViewModel.locale.collectAsState()
     val scaffoldState = rememberScaffoldState()
@@ -86,13 +90,19 @@ fun MainScreen(mainNavController: NavController, languageViewModel: LanguageView
                     }) {
                         Icon(Icons.Default.Translate, contentDescription = "Language")
                     }
-                    IconButton(onClick = { mainNavController.navigate("Login") }) {
-                        Icon(Icons.Default.AccountCircle, contentDescription = "Login")
+                    IconButton(onClick = { mainNavController.navigate("Profile") }) {
+                        Icon(Icons.Default.AccountCircle, contentDescription = "Profile")
                     }
                 }
             )
         },
-        drawerContent = { NavDrawer(navController = mainNavController, closeDrawer = { scope.launch { scaffoldState.drawerState.close() } }) },
+        drawerContent = { 
+            NavDrawer(
+                navController = mainNavController, 
+                closeDrawer = { scope.launch { scaffoldState.drawerState.close() } }, 
+                onLogout = onLogout
+            ) 
+        },
         bottomBar = {
             BottomAppBar(cutoutShape = CircleShape) {
                 Row(

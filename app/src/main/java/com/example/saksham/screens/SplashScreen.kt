@@ -34,6 +34,8 @@ import com.airbnb.lottie.compose.LottieAnimation
 import com.airbnb.lottie.compose.LottieCompositionSpec
 import com.airbnb.lottie.compose.rememberLottieComposition
 import com.example.saksham.R
+import com.google.firebase.auth.ktx.auth
+import com.google.firebase.ktx.Firebase
 import kotlinx.coroutines.delay
 
 @Composable
@@ -48,8 +50,13 @@ fun SplashScreen(navController: NavController) {
 
     LaunchedEffect(key1 = true) {
         startAnimation = true
-        delay(3000) // Reduced delay
-        navController.navigate("Onboarding") {
+        delay(3000) // Keep the delay for the animation to finish
+        
+        // Check if user is already logged in
+        val currentUser = Firebase.auth.currentUser
+        val destination = if (currentUser != null) "Main" else "Onboarding"
+        
+        navController.navigate(destination) {
             popUpTo("Splash") { inclusive = true }
         }
     }

@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ExitToApp
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Settings
@@ -33,7 +34,8 @@ data class MenuItem(
 @Composable
 fun NavDrawer(
     navController: NavController,
-    closeDrawer: () -> Unit // Callback to close the drawer when an item is clicked
+    closeDrawer: () -> Unit, // Callback to close the drawer when an item is clicked
+    onLogout: () -> Unit // Callback for logout
 ) {
     // 2. Define your specific menu list
     val items = listOf(
@@ -80,6 +82,19 @@ fun NavDrawer(
                     modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding)
                 )
             }
+
+            Spacer(modifier = Modifier.height(16.dp))
+            // Logout Button
+            NavigationDrawerItem(
+                label = { Text(text = "Logout") },
+                icon = { Icon(imageVector = Icons.Default.ExitToApp, contentDescription = "Logout") },
+                selected = false,
+                onClick = {
+                    closeDrawer()
+                    onLogout()
+                },
+                modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding)
+            )
         }
     }
 }
